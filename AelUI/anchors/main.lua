@@ -18,8 +18,11 @@ local config = {
 local pc = config.primary
 local sc = config.secondary
 
+local _, height = GetPhysicalScreenSize()
+local anchorOffset = math.round((height / 2) * 0.33)
+
 local primary = ns.anchors.create('AelUIPrimaryAnchor')
-primary:SetPoint('TOP', AelUIParent, 'CENTER', 0, -360)
+primary:SetPoint('TOP', AelUIParent, 'CENTER', 0, -anchorOffset)
 primary:SetMinWidth((pc.minIcons * pc.width) + ((pc.minIcons - 1) * pc.spacing))
 primary:SetHeight(pc.height)
 
