@@ -41,6 +41,12 @@ function Sources:Spell(...)
 	return source
 end
 
+function Sources:Stance(...)
+	local source = lib.sources.createStance(...)
+	tinsert(self.sources, source)
+	return source
+end
+
 function Sources:Update()
 	for _, source in ipairs(self.sources) do
 		if source.Update then

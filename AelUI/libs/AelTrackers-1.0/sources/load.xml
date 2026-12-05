@@ -3,4 +3,5 @@
 	<Script file="AuraSource.lua"/>
 	<Script file="ItemSource.lua"/>
 	<Script file="SpellSource.lua"/>
+	<Script file="StanceSource.lua"/>
 </Ui>
