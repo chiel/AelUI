@@ -7,4 +7,5 @@
 	<Script file="SpellKnownProbe.lua"/>
 	<Script file="SpellOverrideProbe.lua"/>
 	<Script file="SpellRangeProbe.lua"/>
+	<Script file="SpellUsableProbe.lua"/>
 </Ui>

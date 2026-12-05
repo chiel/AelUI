@@ -36,6 +36,10 @@ function Effect:CheckOnCooldown(...)
 	self.check = lib.effects.createCheckOnCooldown(...)
 end
 
+function Effect:CheckUsable(...)
+	self.check = lib.effects.createCheckUsable(...)
+end
+
 function Effect:Matches()
 	return self.check == nil and false or self.check:Matches()
 end

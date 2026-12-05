@@ -41,6 +41,9 @@ function SpellSource:Build(tracker)
 		if self.rangeProbe then
 			self.rangeProbe:SpellId(spellId)
 		end
+		if self.usableProbe then
+			self.usableProbe:SpellId(spellId)
+		end
 		self:Notify()
 	end)
 
@@ -61,6 +64,12 @@ function SpellSource:Build(tracker)
 			self:Notify()
 		end)
 	end
+
+	if self.usableProbe then
+		self.usableProbe:Watch(function()
+			self:Notify()
+		end)
+	end
 end
 
 function SpellSource:IsAutoRepeating()
@@ -73,6 +82,10 @@ end
 
 function SpellSource:IsOnCooldown()
 	return self.cooldownProbe:IsOnCooldown()
+end
+
+function SpellSource:IsUsable()
+	return self.usableProbe:IsUsable()
 end
 
 function SpellSource:RequireAutoRepeat()
@@ -100,4 +113,13 @@ function SpellSource:RequireRange()
 
 	local spellId = self.overrideProbe:SpellId()
 	self.rangeProbe = lib.probes.createSpellRangeProbe(spellId)
+end
+
+function SpellSource:RequireUsable()
+	if self.usableProbe then
+		return
+	end
+
+	local spellId = self.overrideProbe:SpellId()
+	self.usableProbe = lib.probes.createSpellUsableProbe(spellId)
 end
