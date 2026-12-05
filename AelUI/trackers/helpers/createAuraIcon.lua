@@ -1,16 +1,17 @@
 local _, ns = ...
 
-ns.trackers.helpers.createAuraIcon = function(unit, auraType, spellIds, size)
+ns.trackers.helpers.createAuraIcon = function(unit, auraType, spellIds, width, height, options)
 	spellIds = type(spellIds) == 'table' and spellIds or { spellIds }
+	options = options or {}
 
 	return function(t)
 		t.needs:SpellKnown(spellIds[1], true)
 
-		local icon = t.display:Icon(size or 64)
+		local icon = t.display:Icon(width or 64, height)
 		icon:Color({ 1, 1, 1, 0.75 })
 		icon:Desaturate(true)
 
-		local auraIcon = t.display:AuraIcon(size or 64)
+		local auraIcon = t.display:AuraIcon(width or 64, height)
 		auraIcon:Cooldown({ reverse = true })
 
 		local border = t.display:Border()
@@ -23,9 +24,9 @@ ns.trackers.helpers.createAuraIcon = function(unit, auraType, spellIds, size)
 		stacks:Point('TOPRIGHT', 0, -2)
 
 		local spell = t.sources:Spell(spellIds[1], { icon = icon })
-		local aura = t.sources:Aura(unit, auraType, spellIds, {
+		t.sources:Aura(unit, auraType, spellIds, {
 			elements = { auraIcon, progress, stacks },
-			ownOnly = true,
+			ownOnly = options.ownOnly ~= false,
 		})
 
 		local effect = t.effects:Add()
