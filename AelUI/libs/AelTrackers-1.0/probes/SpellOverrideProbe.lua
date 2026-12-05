@@ -27,8 +27,9 @@ function SpellOverrideProbe:OnWatch()
 end
 
 function SpellOverrideProbe:Update()
-	local baseSpellId = C_Spell.GetBaseSpell(self.spellId)
-	local overrideSpellId = C_Spell.GetOverrideSpell(baseSpellId)
+	local rankId = lib.utils.getHighestKnownSpellRank(self.spellId)
+	local spellId = rankId or C_Spell.GetBaseSpell(self.spellId) or self.spellId
+	local overrideSpellId = C_Spell.GetOverrideSpell(spellId) or spellId
 
 	if overrideSpellId == self.overrideSpellId then
 		return
