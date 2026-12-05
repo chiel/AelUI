@@ -34,8 +34,8 @@ function SpellCooldownProbe:OnWatch()
 		end)
 	end)
 
-	AelEvents.on('SPELL_UPDATE_COOLDOWN', function(_, spellId)
-		if spellId == self.spellId then
+	AelEvents.on('SPELL_UPDATE_COOLDOWN', function(_, spellId, baseSpellId)
+		if spellId == nil or spellId == self.spellId or baseSpellId == self.spellId then
 			self:Update()
 		end
 	end)
@@ -50,7 +50,7 @@ end
 
 function SpellCooldownProbe:Update()
 	local cd = C_Spell.GetSpellCooldown(self.spellId)
-	local isOnCooldown = cd.isActive and not cd.isOnGCD
+	local isOnCooldown = cd ~= nil and cd.isActive and not cd.isOnGCD
 	if isOnCooldown then
 		self.duration = C_Spell.GetSpellCooldownDuration(self.spellId)
 		if self.tracker then
