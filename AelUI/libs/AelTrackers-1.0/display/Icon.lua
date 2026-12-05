@@ -27,6 +27,14 @@ function Icon:BuildInto(target, level)
 	self.texture:SetAllPoints()
 	self.texture:SetTexture(self.textureId or 134400)
 
+	-- center texture
+	if self.width ~= self.height then
+		local side = math.max(self.width, self.height)
+		local x = (1 - self.width / side) / 2
+		local y = (1 - self.height / side) / 2
+		self.texture:SetTexCoord(x, 1 - x, y, 1 - y)
+	end
+
 	if self.cooldown then
 		local cd = CreateFrame('Cooldown', nil, self.frame, 'CooldownFrameTemplate')
 		cd:SetAllPoints()
