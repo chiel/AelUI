@@ -20,6 +20,7 @@ function AuraIcon:Bind(target)
 end
 
 function AuraIcon:Build(tracker, level)
+	tracker:SetSize(self.width, self.height)
 	self.level = level
 end
 
