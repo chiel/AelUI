@@ -3,8 +3,10 @@ local lib = LibStub('AelTrackers-1.0')
 local Border = {}
 Border.__index = Border
 
-lib.display.createBorder = function()
-	return setmetatable({}, Border)
+lib.display.createBorder = function(size)
+	return setmetatable({
+		size = size,
+	}, Border)
 end
 
 function Border:Build(tracker, level)
@@ -14,7 +16,7 @@ function Border:Build(tracker, level)
 
 	self.border:SetBackdrop({
 		edgeFile = [[Interface\Buttons\WHITE8X8]],
-		edgeSize = 1,
+		edgeSize = self.size or 1,
 	})
 
 	self:Reset()

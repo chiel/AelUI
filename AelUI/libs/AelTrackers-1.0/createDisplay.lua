@@ -26,7 +26,7 @@ function Display:AuraStacksText(...)
 end
 
 function Display:Border(...)
-	local border = lib.display.createBorder()
+	local border = lib.display.createBorder(...)
 	tinsert(self.elements, border)
 	return border
 end
