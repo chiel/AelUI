@@ -34,10 +34,8 @@ function SpellCooldownProbe:OnWatch()
 		end)
 	end)
 
-	AelEvents.on('SPELL_UPDATE_COOLDOWN', function(_, spellId, baseSpellId)
-		if spellId == nil or spellId == self.spellId or baseSpellId == self.spellId then
-			self:Update()
-		end
+	AelEvents.on('SPELL_UPDATE_COOLDOWN', function()
+		self:Update()
 	end)
 
 	self:Update()
