@@ -24,6 +24,10 @@ function Effect:ChangeDesaturate(...)
 	tinsert(self.changes, lib.effects.createChangeDesaturate(...))
 end
 
+function Effect:ChangeShown(...)
+	tinsert(self.changes, lib.effects.createChangeShown(...))
+end
+
 function Effect:CheckAutoRepeating(...)
 	self.check = lib.effects.createCheckAutoRepeating(...)
 end

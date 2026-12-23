@@ -51,6 +51,20 @@ function Tracker:SetActive(isActive)
 	self:Notify(self.isActive)
 end
 
+function Tracker:Shown(isShown, override)
+	if not override then
+		self.defaultShown = isShown
+	end
+
+	if isShown == self.isShown then
+		return
+	end
+
+	self.isShown = isShown
+	self:SetShown(isShown)
+	self:SetActive(isShown)
+end
+
 function Tracker:Update()
 	if not self.needs:Matches() then
 		self:Hide()
@@ -62,7 +76,7 @@ function Tracker:Update()
 		self:Build()
 	end
 
-	self:Show()
+	self:Shown(self.defaultShown ~= false)
 	self.display:Reset(self)
 	self.sources:Apply(self)
 	self.effects:Apply(self)
