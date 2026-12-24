@@ -2,7 +2,7 @@ local _, ns = ...
 
 ns.trackers.helpers.createSpellIcon = function(spellId, size)
 	return function(t)
-		t.needs:SpellKnown(spellId, true)
+		t.needs:SpellKnown(spellId, true, { anyRank = true })
 
 		local icon = t.display:Icon(size or 64)
 		icon:Cooldown()

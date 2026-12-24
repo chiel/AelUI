@@ -5,7 +5,7 @@ ns.trackers.helpers.createAuraIcon = function(unit, auraType, spellIds, width, h
 	options = options or {}
 
 	return function(t)
-		t.needs:SpellKnown(spellIds[1], true)
+		t.needs:SpellKnown(spellIds, true)
 
 		local icon = t.display:Icon(width or 64, height)
 		icon:Color({ 1, 1, 1, 0.75 })
