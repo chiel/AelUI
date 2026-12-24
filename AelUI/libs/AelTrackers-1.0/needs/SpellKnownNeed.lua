@@ -4,8 +4,8 @@ local SpellKnownNeed = {}
 SpellKnownNeed.__index = SpellKnownNeed
 setmetatable(SpellKnownNeed, { __index = lib.utils.Watchable })
 
-lib.needs.createSpellKnown = function(spellId, expected)
-	local probe = lib.probes.createSpellKnownProbe(spellId)
+lib.needs.createSpellKnown = function(spellIds, expected, options)
+	local probe = lib.probes.createSpellKnownProbe(spellIds, options)
 
 	local need = setmetatable({
 		expected = expected,
