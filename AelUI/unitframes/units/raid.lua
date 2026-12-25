@@ -7,6 +7,20 @@ local h = ns.unitframes.helpers
 
 local _, playerClass = UnitClass('player')
 
+local druidHealFilters = {
+	includeSpellIDs = {
+		[8936] = true, -- Regrowth
+		[8938] = true, -- Regrowth (Rank 2)
+		[8939] = true, -- Regrowth (Rank 3)
+		[8940] = true, -- Regrowth (Rank 4)
+		[774] = true, -- Rejuvenation
+		[1058] = true, -- Rejuvenation (Rank 2)
+		[1430] = true, -- Rejuvenation (Rank 3)
+		[2090] = true, -- Rejuvenation (Rank 4)
+		[2091] = true, -- Rejuvenation (Rank 5)
+	},
+}
+
 local function style(f)
 	local powerbar = e.powerbar(f)
 	powerbar:SetPoint('BOTTOMLEFT')
@@ -19,6 +33,31 @@ local function style(f)
 
 	local name = e.nameText(f, healthbarBar, { maxLength = 6 })
 	name:SetPoint('BOTTOM', 0, 4)
+
+	if playerClass == 'DRUID' then
+		local buffs = e.auras(f, {
+			initialAnchor = 'TOPRIGHT',
+			growthX = 'LEFT',
+			growthY = 'DOWN',
+		})
+		buffs:SetPoint('TOPRIGHT', healthbarBar, 'TOPRIGHT', -2, -2)
+		buffs:AddGroup('druidHeals', 'HELPFUL|PLAYER', {
+			candidateFilters = druidHealFilters,
+			size = 24,
+			spacing = 2,
+			maxFrameCount = 3,
+			disableMouse = true,
+		})
+	end
+
+	-- local debuffs = e.auras(f, 'HARMFUL', { initialAnchor = 'TOPLEFT' })
+	-- debuffs:SetPoint('TOPLEFT', healthbarBar, 'TOPLEFT', 1, -1)
+
+	-- local marker = e.raidmarker(f, healthbarBar, { size = 16 })
+	-- marker:SetPoint('BOTTOMRIGHT', healthbarBar, 'BOTTOMRIGHT', -4, 4)
+
+	-- e.threat(f, { parent = healthbarBar })
+	-- e.selection(f)
 
 	local leaderIcon = e.leaderIcon(f, healthbarBar, { leaderOnly = true })
 	leaderIcon:SetPoint('TOPLEFT', 4, 0)
