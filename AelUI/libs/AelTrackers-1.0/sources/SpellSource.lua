@@ -41,6 +41,9 @@ function SpellSource:Build(tracker)
 		if self.rangeProbe then
 			self.rangeProbe:SpellId(spellId)
 		end
+		if self.queuedProbe then
+			self.queuedProbe:SpellId(spellId)
+		end
 		if self.usableProbe then
 			self.usableProbe:SpellId(spellId)
 		end
@@ -65,6 +68,12 @@ function SpellSource:Build(tracker)
 		end)
 	end
 
+	if self.queuedProbe then
+		self.queuedProbe:Watch(function()
+			self:Notify()
+		end)
+	end
+
 	if self.usableProbe then
 		self.usableProbe:Watch(function()
 			self:Notify()
@@ -82,6 +91,10 @@ end
 
 function SpellSource:IsOnCooldown()
 	return self.cooldownProbe:IsOnCooldown()
+end
+
+function SpellSource:IsQueued()
+	return self.queuedProbe:IsQueued()
 end
 
 function SpellSource:IsUsable()
@@ -104,6 +117,15 @@ function SpellSource:RequireCooldown()
 
 	local spellId = self.overrideProbe:SpellId()
 	self.cooldownProbe = lib.probes.createSpellCooldownProbe(spellId)
+end
+
+function SpellSource:RequireQueued()
+	if self.queuedProbe then
+		return
+	end
+
+	local spellId = self.overrideProbe:SpellId()
+	self.queuedProbe = lib.probes.createQueuedSpellProbe(spellId)
 end
 
 function SpellSource:RequireRange()

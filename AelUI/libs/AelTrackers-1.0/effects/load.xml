@@ -6,5 +6,6 @@
 	<Script file="CheckAutoRepeating.lua"/>
 	<Script file="CheckInRange.lua"/>
 	<Script file="CheckOnCooldown.lua"/>
+	<Script file="CheckQueued.lua"/>
 	<Script file="CheckUsable.lua"/>
 </Ui>

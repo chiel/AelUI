@@ -40,6 +40,10 @@ function Effect:CheckOnCooldown(...)
 	self.check = lib.effects.createCheckOnCooldown(...)
 end
 
+function Effect:CheckQueued(...)
+	self.check = lib.effects.createCheckQueued(...)
+end
+
 function Effect:CheckUsable(...)
 	self.check = lib.effects.createCheckUsable(...)
 end
