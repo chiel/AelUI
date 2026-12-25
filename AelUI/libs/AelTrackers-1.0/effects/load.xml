@@ -3,6 +3,7 @@
 	<Script file="ChangeColor.lua"/>
 	<Script file="ChangeDesaturate.lua"/>
 	<Script file="ChangeShown.lua"/>
+	<Script file="ChangeTexture.lua"/>
 	<Script file="CheckAutoRepeating.lua"/>
 	<Script file="CheckInRange.lua"/>
 	<Script file="CheckOnCooldown.lua"/>

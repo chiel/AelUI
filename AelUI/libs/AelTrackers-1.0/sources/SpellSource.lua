@@ -30,6 +30,10 @@ function SpellSource:Apply(tracker)
 	end
 end
 
+function SpellSource:Texture()
+	return C_Spell.GetSpellTexture(self.overrideProbe:SpellId())
+end
+
 function SpellSource:Build(tracker)
 	self.overrideProbe:Watch(function(spellId)
 		if self.autoRepeatProbe then

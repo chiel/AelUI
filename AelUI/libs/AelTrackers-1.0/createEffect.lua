@@ -28,6 +28,10 @@ function Effect:ChangeShown(...)
 	tinsert(self.changes, lib.effects.createChangeShown(...))
 end
 
+function Effect:ChangeTexture(...)
+	tinsert(self.changes, lib.effects.createChangeTexture(...))
+end
+
 function Effect:CheckAutoRepeating(...)
 	self.check = lib.effects.createCheckAutoRepeating(...)
 end
