@@ -15,6 +15,10 @@ lib.sources.createSpell = function(spellId, options)
 
 	source.overrideProbe = lib.probes.createSpellOverrideProbe(spellId)
 
+	if #source.durations > 0 then
+		source:RequireCooldown()
+	end
+
 	return source
 end
 
